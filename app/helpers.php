@@ -70,11 +70,15 @@ function wajib_peran(string $peran): void
     }
 }
 
-/** Pesan sekali tampil: flash('teks') untuk menyimpan, flash() untuk mengambil */
-function flash(?string $pesan = null): ?string
+/**
+ * Pesan sekali tampil.
+ * flash('teks') untuk pesan sukses (hijau), flash('teks', 'err') untuk pesan gagal (merah).
+ * flash() untuk mengambil: ['teks' => ..., 'kelas' => ...] atau null.
+ */
+function flash(?string $pesan = null, string $kelas = 'ok'): ?array
 {
     if ($pesan !== null) {
-        $_SESSION['flash'] = $pesan;
+        $_SESSION['flash'] = ['teks' => $pesan, 'kelas' => $kelas];
         return null;
     }
     $x = $_SESSION['flash'] ?? null;

@@ -25,5 +25,5 @@
     </header>
     <main class="content">
       <?php if ($pesan = flash()): ?>
-        <div class="ok"><?= e($pesan) ?></div>
+        <div class="<?= e($pesan['kelas']) ?>"><?= e($pesan['teks']) ?></div>
       <?php endif; ?>

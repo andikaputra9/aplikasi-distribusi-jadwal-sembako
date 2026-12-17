@@ -26,7 +26,7 @@ $pesan = flash();
     </header>
 
     <main class="content">
-      <?php if ($pesan): ?><div class="ok"><?= e($pesan) ?></div><?php endif; ?>
+      <?php if ($pesan): ?><div class="<?= e($pesan['kelas']) ?>"><?= e($pesan['teks']) ?></div><?php endif; ?>
       <p class="lead">Daftar jadwal distribusi sembako</p>
 
       <?php foreach ($jadwal as $j): ?>

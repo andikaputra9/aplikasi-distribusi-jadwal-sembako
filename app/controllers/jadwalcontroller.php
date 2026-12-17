@@ -84,11 +84,15 @@ public function muatDaftarKurir(int $idKurir): array
             throw new InvalidArgumentException('Tanggal tidak valid');
         }
 
-        if ($tanggal < date('Y-m-d')) {
-    throw new InvalidArgumentException(
-        'Tanggal tidak boleh sebelum hari ini'
-    );
-}
+        $tanggalLama = $idJadwal !== null
+            ? (JadwalDistribusi::cari($idJadwal)['tanggal'] ?? null)
+            : null;
+
+        if ($tanggal !== $tanggalLama && $tanggal < date('Y-m-d')) {
+            throw new InvalidArgumentException(
+                'Tanggal tidak boleh sebelum hari ini'
+            );
+        }
 
         if (!in_array($sesi, ['PAGI', 'SIANG'], true)) {
             throw new InvalidArgumentException('Sesi wajib dipilih');

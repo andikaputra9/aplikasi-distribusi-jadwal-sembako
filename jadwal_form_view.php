@@ -30,8 +30,10 @@ try {
         $j = $formData['jadwal'];
     }
 
+    $minTanggal = $edit ? min($today, $j['tanggal']) : $today;
+
 } catch (InvalidArgumentException $ex) {
-    flash($ex->getMessage());
+    flash($ex->getMessage(), 'err');
     header('Location: beranda_pemasok_view.php');
     exit;
 }
@@ -88,8 +90,8 @@ include __DIR__ . '/app/includes/layout_header.php';
 
   <label for="tanggal">Tanggal distribusi</label>
   <input type="date" id="tanggal" name="tanggal" required
-       min="<?= e($today) ?>"
-       value="<?= e($j['tanggal']) ?>">
+      min="<?= e($minTanggal) ?>"
+      value="<?= e($j['tanggal']) ?>">
 
   <label for="sesi">Sesi</label>
   <select id="sesi" name="sesi">
