@@ -25,7 +25,7 @@ function csrf_field(): string
 function cek_csrf(): void
 {
     if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
-        http_response_code(419);
+        header('HTTP/1.1 419 Unknown Status Code', true, 419);
         exit('Token CSRF tidak valid');
     }
 }
